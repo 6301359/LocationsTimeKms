@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CFA Brigades Nearby - 1920x1080</title>
+  <style>
+    :root {
+      /* DAY MODE (6:30 AM - 8:00 PM): Solid #d90000 CFA Red across the entire screen */
+      --bg-color: #d90000;
+      --border-color: #ffffff;   /* Crisp White Row Dividers */
+      --station-color: #ffffff;  /* Pure White Brigade Names */
+      --num-color: #000000;      /* Pitch Black Numbers */
+      --unit-color: #ffffff;     /* Pure White 'min', 'km' & Center Dot */
+    }
+
+    body.dark-mode {
+      /* NIGHT MODE (8:00 PM - 6:30 AM): Zero-glare true black + high-contrast white/green/amber */
+      --bg-color: #000000;
+      --border-color: #24262b;
+      --station-color: #f2f2f7;
+      --num-color: #32d74b;      /* Emerald Green Numbers */
+      --unit-color: #ff9f0a;     /* Warm Amber 'min' & 'km' Labels */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background-color: var(--bg-color) !important;
+      font-family: "Arial Black", Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.6s ease;
+    }
+
+    /* 130px Inverted White & Red Top Banner: Fast Scroll -> Centered -> 2 Attention Flashes (Synced to 5.5s) */
+    .top-banner {
+      height: 130px;
+      width: 1920px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      border-bottom: 6px solid #000000;
+      animation: bannerInvertedFlash 5.5s infinite;
+    }
+
+    .banner-text {
+      width: 1920px;
+      text-align: center;
+      font-size: 82px;
+      font-weight: 900;
+      -webkit-text-stroke: 2px currentColor;
+      text-transform: uppercase;
+      letter-spacing: 12px;
+      word-spacing: 24px;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      animation: bannerFastScrollPause 5.5s infinite;
+    }
+
+    @keyframes bannerFastScrollPause {
+      0% { transform: translateX(1920px); }
+      24% { transform: translateX(0px); }
+      88% { transform: translateX(0px); }
+      100% { transform: translateX(-1920px); }
+    }
+
+    /* Exact same #d90000 Red as the rows */
+    @keyframes bannerInvertedFlash {
+      0%, 32% { background-color: #ffffff; color: #d90000; }
+      38%, 46% { background-color: #d90000; color: #ffffff; }
+      51%, 59% { background-color: #ffffff; color: #d90000; }
+      64%, 72% { background-color: #d90000; color: #ffffff; }
+      77%, 100% { background-color: #ffffff; color: #d90000; }
+    }
+
+    /* Remaining 950px split into 3 transparent row slots (~316px each) over the single solid background */
+    .rows-container {
+      display: flex;
+      flex-direction: column;
+      height: 950px;
+      width: 1920px;
+      background: transparent !important;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 965px 875px;
+      column-gap: 20px;
+      align-items: center;
+      background: transparent !important;
+      border-bottom: 5px solid var(--border-color);
+      height: 316px;
+      padding: 0 30px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+      height: 318px;
+    }
+
+    /* Base Station Styling */
+    .station {
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--station-color);
+      -webkit-text-stroke: 2.5px var(--station-color);
+      line-height: 1.05;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    /* Extreme spacing for 5-letter names (BEEAC, COLAC, ALVIE) */
+    .station.len5 {
+      font-size: 154px;
+      letter-spacing: 62px;
+    }
+
+    /* Extreme spacing for 6-letter names (CRESSY) */
+    .station.len6 {
+      font-size: 152px;
+      letter-spacing: 36px;
+    }
+
+    /* Extreme spacing for 7-letter names (WARRION, LARPENT, YEODENE, DREEITE, FORREST) */
+    .station.len7 {
+      font-size: 146px;
+      letter-spacing: 23px;
+    }
+
+    /* 9-letter Brigade (COROROOKE) */
+    .station.cororooke {
+      font-size: 114px;
+      letter-spacing: 13px;
+    }
+
+    /* Protected Size for BIRREGURRA */
+    .station.birri {
+      font-size: 106px;
+      letter-spacing: 9px;
+    }
+
+    /* Protected Size for GERANGAMETE */
+    .station.gerang {
+      font-size: 90px;
+      -webkit-text-stroke: 2px var(--station-color);
+      letter-spacing: 7.5px;
+    }
+
+    /* Tiered 2-Line ALL-CAPS Brigades */
+    .station.tiered {
+      font-size: 112px;
+      -webkit-text-stroke: 2px var(--station-color);
+      line-height: 1.1;
+      white-space: normal;
+      letter-spacing: 17px;
+      word-spacing: 16px;
+    }
+
+    /* Right-Hand Stats Container: 'min' on Left, 'km' Flush Right-Aligned */
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .stat-group {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    /* Oversized Pitch Black Numbers (Day) / Emerald Green (Night) */
+    .num {
+      font-size: 132px;
+      font-weight: 900;
+      font-family: "Arial Black", Arial, Helvetica, sans-serif;
+      color: var(--num-color);
+      -webkit-text-stroke: 3px var(--num-color);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      letter-spacing: 4px;
+    }
+
+    /* Subordinate 'min' and 'km' Labels */
+    .unit {
+      font-size: 80px;
+      font-weight: 900;
+      font-family: "Arial Black", Arial, Helvetica, sans-serif;
+      color: var(--unit-color);
+      -webkit-text-stroke: 2px var(--unit-color);
+      line-height: 1;
+      letter-spacing: 4px;
+      margin-left: 12px;
+    }
+
+    .dot {
+      font-size: 86px;
+      color: var(--unit-color);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner">
+    <div class="banner-text">CFA BRIGADES NEARBY</div>
+  </div>
+
+  <div class="rows-container" id="rows-list"></div>
+
+  <script>
+    // 15 verified active CFA brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
+    const stations = [
+      { name: "YEO &<br>DISTRICT", style: "tiered", minVal: "8", kmVal: "10" },
+      { name: "BEEAC", style: "len5", minVal: "8", kmVal: "11" },
+      { name: "COLAC", style: "len5", minVal: "11", kmVal: "11" },
+
+      { name: "WARRION", style: "len7", minVal: "9", kmVal: "12" },
+      { name: "BIRREGURRA", style: "birri", minVal: "12", kmVal: "16" },
+      { name: "LARPENT", style: "len7", minVal: "16", kmVal: "17" },
+
+      { name: "ALVIE", style: "len5", minVal: "13", kmVal: "18" },
+      { name: "COROROOKE", style: "cororooke", minVal: "14", kmVal: "18" },
+      { name: "YEODENE", style: "len7", minVal: "14", kmVal: "19" },
+
+      { name: "WEERING-<br>EURACK", style: "tiered", minVal: "14", kmVal: "20" },
+      { name: "DREEITE", style: "len7", minVal: "16", kmVal: "21" },
+      { name: "GERANGAMETE", style: "gerang", minVal: "20", kmVal: "27" },
+
+      { name: "CRESSY", style: "len6", minVal: "20", kmVal: "30" },
+      { name: "BARWON<br>DOWNS", style: "tiered", minVal: "26", kmVal: "34" },
+      { name: "FORREST", style: "len7", minVal: "29", kmVal: "39" }
+    ];
+
+    const ROWS_PER_PAGE = 3;
+    const PAGE_DURATION_MS = 5500; // 5.5 seconds per page (27.5 seconds total cycle across 5 pages)
+    let currentPage = 0;
+    const totalPages = Math.ceil(stations.length / ROWS_PER_PAGE);
+
+    let manualMode = null; // Always starts in automatic clock mode
+
+    function getVictoriaMinutesSinceMidnight() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-AU", {
+          timeZone: "Australia/Melbourne",
+          hour: "numeric",
+          minute: "numeric",
+          hour12: false
+        }).formatToParts(new Date());
+        const hour = parseInt(parts.find(p => p.type === "hour").value, 10);
+        const minute = parseInt(parts.find(p => p.type === "minute").value, 10);
+        return hour * 60 + minute;
+      } catch (e) {
+        const now = new Date();
+        return now.getHours() * 60 + now.getMinutes();
+      }
+    }
+
+    function updateTheme() {
+      if (manualMode === "day") {
+        document.body.classList.remove("dark-mode");
+        return;
+      }
+      if (manualMode === "night") {
+        document.body.classList.add("dark-mode");
+        return;
+      }
+
+      const minsSinceMidnight = getVictoriaMinutesSinceMidnight();
+      const dayStart = 6 * 60 + 30;  // 6:30 AM VIC time
+      const nightStart = 20 * 60;    // 8:00 PM VIC time
+      const isNight = (minsSinceMidnight >= nightStart || minsSinceMidnight < dayStart);
+      document.body.classList.toggle("dark-mode", isNight);
+    }
+
+    // Optional keyboard override for testing: D = Day, N = Night, A = Auto clock
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if (key === "d") {
+        manualMode = "day";
+        updateTheme();
+      } else if (key === "n") {
+        manualMode = "night";
+        updateTheme();
+      } else if (key === "a") {
+        manualMode = null;
+        updateTheme();
+      }
+    });
+
+    function renderPage() {
+      const container = document.getElementById("rows-list");
+      const start = currentPage * ROWS_PER_PAGE;
+      const pageItems = stations.slice(start, start + ROWS_PER_PAGE);
+
+      container.innerHTML = pageItems.map(st => `
+        <div class="row">
+          <div class="station ${st.style}">${st.name}</div>
+          <div class="stats">
+            <span class="stat-group"><span class="num">${st.minVal}</span><span class="unit">min</span></span>
+            <span class="dot">&bull;</span>
+            <span class="stat-group"><span class="num">${st.kmVal}</span><span class="unit">km</span></span>
+          </div>
+        </div>
+      `).join("");
+
+      currentPage = (currentPage + 1) % totalPages;
+    }
+
+    updateTheme();
+    renderPage();
+
+    setInterval(renderPage, PAGE_DURATION_MS);
+    setInterval(updateTheme, 30000); // Re-checks Victorian clock every 30 seconds
+  </script>
+</body>
+</html>
