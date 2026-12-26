@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CFA Brigades Nearby - 16:9</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CFA Brigades Nearby - 16:9 Fluid</title>
   <style>
     :root {
       /* DAY MODE (6:30 AM - 8:00 PM): Solid #d90000 CFA Red across the entire screen */
@@ -30,52 +30,39 @@
     }
 
     html, body {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
       background-color: var(--bg-color) !important;
       font-family: "Arial Black", Arial, Helvetica, sans-serif;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       transition: background-color 0.6s ease;
     }
 
-    /* Strict 16:9 (1920x1080) Container */
-    #stage {
-      width: 1920px;
-      height: 1080px;
-      aspect-ratio: 16 / 9;
-      position: relative;
-      transform-origin: center center;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-color) !important;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    /* 130px Inverted White & Red Top Banner: Fast Scroll -> Centered -> 2 Attention Flashes (Synced to 5.5s) */
+    /* Top 12% Inverted White & Red Banner: Fast Scroll -> Centered -> 2 Attention Flashes */
     .top-banner {
-      height: 130px;
-      width: 1920px;
+      height: 12vh;
+      width: 100vw;
       overflow: hidden;
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      border-bottom: 6px solid #000000;
+      border-bottom: 0.55vh solid #000000;
       animation: bannerInvertedFlash 5.5s infinite;
     }
 
     .banner-text {
-      width: 1920px;
+      width: 100vw;
       text-align: center;
-      font-size: 82px;
+      font-size: 4.3vw;
       font-weight: 900;
-      -webkit-text-stroke: 2px currentColor;
+      -webkit-text-stroke: 0.1vw currentColor;
       text-transform: uppercase;
-      letter-spacing: 12px;
-      word-spacing: 24px;
+      letter-spacing: 0.65vw;
+      word-spacing: 1.25vw;
       line-height: 1;
       white-space: nowrap;
       flex-shrink: 0;
@@ -83,10 +70,10 @@
     }
 
     @keyframes bannerFastScrollPause {
-      0% { transform: translateX(1920px); }
-      24% { transform: translateX(0px); }
-      88% { transform: translateX(0px); }
-      100% { transform: translateX(-1920px); }
+      0% { transform: translateX(100vw); }
+      24% { transform: translateX(0vw); }
+      88% { transform: translateX(0vw); }
+      100% { transform: translateX(-100vw); }
     }
 
     @keyframes bannerInvertedFlash {
@@ -97,29 +84,28 @@
       77%, 100% { background-color: #ffffff; color: #d90000; }
     }
 
-    /* Remaining 950px split into 3 transparent row slots (~316px each) over the single solid background */
+    /* Remaining 88% split into 3 identical fluid rows */
     .rows-container {
       display: flex;
       flex-direction: column;
-      height: 950px;
-      width: 1920px;
+      height: 88vh;
+      width: 100vw;
       background: transparent !important;
     }
 
     .row {
       display: grid;
-      grid-template-columns: 965px 875px;
-      column-gap: 20px;
+      grid-template-columns: 50.5vw 45.5vw;
+      column-gap: 1vw;
       align-items: center;
       background: transparent !important;
-      border-bottom: 5px solid var(--border-color);
-      height: 316px;
-      padding: 0 30px;
+      border-bottom: 0.45vh solid var(--border-color);
+      height: 33.333%;
+      padding: 0 1.5vw;
     }
 
     .row:last-child {
       border-bottom: none;
-      height: 318px;
     }
 
     /* Base Station Styling */
@@ -127,25 +113,25 @@
       font-weight: 900;
       text-transform: uppercase;
       color: var(--station-color);
-      -webkit-text-stroke: 2.5px var(--station-color);
+      -webkit-text-stroke: 0.13vw var(--station-color);
       line-height: 1.05;
       white-space: nowrap;
       text-align: left;
     }
 
-    .station.len5 { font-size: 154px; letter-spacing: 62px; }
-    .station.len6 { font-size: 152px; letter-spacing: 36px; }
-    .station.len7 { font-size: 146px; letter-spacing: 23px; }
-    .station.cororooke { font-size: 114px; letter-spacing: 13px; }
-    .station.birri { font-size: 106px; letter-spacing: 9px; }
-    .station.gerang { font-size: 90px; -webkit-text-stroke: 2px var(--station-color); letter-spacing: 7.5px; }
+    .station.len5 { font-size: 8vw; letter-spacing: 3.2vw; }
+    .station.len6 { font-size: 7.9vw; letter-spacing: 1.85vw; }
+    .station.len7 { font-size: 7.6vw; letter-spacing: 1.2vw; }
+    .station.cororooke { font-size: 5.9vw; letter-spacing: 0.68vw; }
+    .station.birri { font-size: 5.5vw; letter-spacing: 0.47vw; }
+    .station.gerang { font-size: 4.7vw; -webkit-text-stroke: 0.1vw var(--station-color); letter-spacing: 0.39vw; }
     .station.tiered {
-      font-size: 112px;
-      -webkit-text-stroke: 2px var(--station-color);
+      font-size: 5.8vw;
+      -webkit-text-stroke: 0.1vw var(--station-color);
       line-height: 1.1;
       white-space: normal;
-      letter-spacing: 17px;
-      word-spacing: 16px;
+      letter-spacing: 0.88vw;
+      word-spacing: 0.83vw;
     }
 
     /* Right-Hand Stats Container: 'min' on Left, 'km' Flush Right-Aligned */
@@ -163,29 +149,29 @@
     }
 
     .num {
-      font-size: 132px;
+      font-size: 6.85vw;
       font-weight: 900;
       font-family: "Arial Black", Arial, Helvetica, sans-serif;
       color: var(--num-color);
-      -webkit-text-stroke: 3px var(--num-color);
+      -webkit-text-stroke: 0.15vw var(--num-color);
       font-variant-numeric: tabular-nums;
       line-height: 1;
-      letter-spacing: 4px;
+      letter-spacing: 0.2vw;
     }
 
     .unit {
-      font-size: 80px;
+      font-size: 4.15vw;
       font-weight: 900;
       font-family: "Arial Black", Arial, Helvetica, sans-serif;
       color: var(--unit-color);
-      -webkit-text-stroke: 2px var(--unit-color);
+      -webkit-text-stroke: 0.1vw var(--unit-color);
       line-height: 1;
-      letter-spacing: 4px;
-      margin-left: 12px;
+      letter-spacing: 0.2vw;
+      margin-left: 0.6vw;
     }
 
     .dot {
-      font-size: 86px;
+      font-size: 4.5vw;
       color: var(--unit-color);
       display: inline-block;
     }
@@ -193,23 +179,13 @@
 </head>
 <body>
 
-  <div id="stage">
-    <div class="top-banner">
-      <div class="banner-text">CFA BRIGADES NEARBY</div>
-    </div>
-    <div class="rows-container" id="rows-list"></div>
+  <div class="top-banner">
+    <div class="banner-text">CFA BRIGADES NEARBY</div>
   </div>
 
-  <script>
-    // Proportionally scales the 16:9 (1920x1080) stage to fit any 16:9 screen resolution without distortion
-    function fit16x9() {
-      const stage = document.getElementById("stage");
-      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-      stage.style.transform = `scale(${scale})`;
-    }
-    window.addEventListener("resize", fit16x9);
-    fit16x9();
+  <div class="rows-container" id="rows-list"></div>
 
+  <script>
     // 15 verified active CFA brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
     const stations = [
       { name: "YEO &<br>DISTRICT", style: "tiered", minVal: "8", kmVal: "10" },
