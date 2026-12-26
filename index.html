@@ -1,181 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CFA Brigades Nearby - 16:9 Fluid</title>
-  <style>
-    :root {
-      /* DAY MODE (6:30 AM - 8:00 PM): Solid #d90000 CFA Red across the entire screen */
-      --bg-color: #d90000;
-      --border-color: #ffffff;   /* Crisp White Row Dividers */
-      --station-color: #ffffff;  /* Pure White Brigade Names */
-      --num-color: #000000;      /* Pitch Black Numbers */
-      --unit-color: #ffffff;     /* Pure White 'min', 'km' & Center Dot */
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFA Brigades Nearby - 16:9</title>
+<style>
+  :root {
+    /* DAY MODE (6:30 AM - 8:00 PM): Solid #d90000 CFA Red across the entire screen */
+    --bg-color: #d90000;
+    --border-color: #ffffff;   /* Crisp White Row Dividers */
+    --station-color: #ffffff;  /* Pure White Brigade Names */
+    --num-color: #000000;      /* Pitch Black Numbers */
+    --unit-color: #ffffff;     /* Pure White 'min', 'km' & Center Dot */
+  }
 
-    body.dark-mode {
-      /* NIGHT MODE (8:00 PM - 6:30 AM): Zero-glare true black + high-contrast white/green/amber */
-      --bg-color: #000000;
-      --border-color: #24262b;
-      --station-color: #f2f2f7;
-      --num-color: #32d74b;      /* Emerald Green Numbers */
-      --unit-color: #ff9f0a;     /* Warm Amber 'min' & 'km' Labels */
-    }
+  body.dark-mode {
+    /* NIGHT MODE (8:00 PM - 6:30 AM): Zero-glare true black + high-contrast white/green/amber */
+    --bg-color: #000000;
+    --border-color: #24262b;
+    --station-color: #f2f2f7;
+    --num-color: #32d74b;      /* Emerald Green Numbers */
+    --unit-color: #ff9f0a;     /* Warm Amber 'min' & 'km' Labels */
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Arial Black", 'Segoe UI', Arial, Helvetica, sans-serif;
+  }
 
-    html, body {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--bg-color) !important;
-      font-family: "Arial Black", Arial, Helvetica, sans-serif;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.6s ease;
-    }
+  body {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: none;
+    transition: background-color 0.6s ease;
+  }
 
-    /* Top 12% Inverted White & Red Banner: Fast Scroll -> Centered -> 2 Attention Flashes */
-    .top-banner {
-      height: 12vh;
-      width: 100vw;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      border-bottom: 0.55vh solid #000000;
-      animation: bannerInvertedFlash 5.5s infinite;
-    }
+  /* Top 12% Inverted White & Red Banner: Fast Scroll -> Centered -> 2 Attention Flashes */
+  .top-banner {
+    height: 12vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-bottom: 0.55vh solid #000000;
+    animation: bannerInvertedFlash 5.5s infinite;
+  }
 
-    .banner-text {
-      width: 100vw;
-      text-align: center;
-      font-size: 4.3vw;
-      font-weight: 900;
-      -webkit-text-stroke: 0.1vw currentColor;
-      text-transform: uppercase;
-      letter-spacing: 0.65vw;
-      word-spacing: 1.25vw;
-      line-height: 1;
-      white-space: nowrap;
-      flex-shrink: 0;
-      animation: bannerFastScrollPause 5.5s infinite;
-    }
+  .banner-text {
+    width: 100%;
+    text-align: center;
+    font-size: min(4.3vw, 7.6vh);
+    font-weight: 900;
+    -webkit-text-stroke: 0.1vw currentColor;
+    text-transform: uppercase;
+    letter-spacing: 0.65vw;
+    word-spacing: 1.25vw;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    animation: bannerFastScrollPause 5.5s infinite;
+  }
 
-    @keyframes bannerFastScrollPause {
-      0% { transform: translateX(100vw); }
-      24% { transform: translateX(0vw); }
-      88% { transform: translateX(0vw); }
-      100% { transform: translateX(-100vw); }
-    }
+  @keyframes bannerFastScrollPause {
+    0% { transform: translateX(100vw); }
+    24% { transform: translateX(0vw); }
+    88% { transform: translateX(0vw); }
+    100% { transform: translateX(-100vw); }
+  }
 
-    @keyframes bannerInvertedFlash {
-      0%, 32% { background-color: #ffffff; color: #d90000; }
-      38%, 46% { background-color: #d90000; color: #ffffff; }
-      51%, 59% { background-color: #ffffff; color: #d90000; }
-      64%, 72% { background-color: #d90000; color: #ffffff; }
-      77%, 100% { background-color: #ffffff; color: #d90000; }
-    }
+  @keyframes bannerInvertedFlash {
+    0%, 32% { background-color: #ffffff; color: #d90000; }
+    38%, 46% { background-color: #d90000; color: #ffffff; }
+    51%, 59% { background-color: #ffffff; color: #d90000; }
+    64%, 72% { background-color: #d90000; color: #ffffff; }
+    77%, 100% { background-color: #ffffff; color: #d90000; }
+  }
 
-    /* Remaining 88% split into 3 identical fluid rows */
-    .rows-container {
-      display: flex;
-      flex-direction: column;
-      height: 88vh;
-      width: 100vw;
-      background: transparent !important;
-    }
+  /* Remaining 88% split into 3 equal rows */
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
 
-    .row {
-      display: grid;
-      grid-template-columns: 50.5vw 45.5vw;
-      column-gap: 1vw;
-      align-items: center;
-      background: transparent !important;
-      border-bottom: 0.45vh solid var(--border-color);
-      height: 33.333%;
-      padding: 0 1.5vw;
-    }
+  .row {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 50.5vw 45.5vw;
+    column-gap: 1vw;
+    align-items: center;
+    border-bottom: 0.45vh solid var(--border-color);
+    padding: 0 1.5vw;
+  }
 
-    .row:last-child {
-      border-bottom: none;
-    }
+  .row:last-child {
+    border-bottom: none;
+  }
 
-    /* Base Station Styling */
-    .station {
-      font-weight: 900;
-      text-transform: uppercase;
-      color: var(--station-color);
-      -webkit-text-stroke: 0.13vw var(--station-color);
-      line-height: 1.05;
-      white-space: nowrap;
-      text-align: left;
-    }
+  /* Base Station Styling */
+  .station {
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--station-color);
+    -webkit-text-stroke: 0.13vw var(--station-color);
+    line-height: 1.05;
+    white-space: nowrap;
+    text-align: left;
+  }
 
-    .station.len5 { font-size: 8vw; letter-spacing: 3.2vw; }
-    .station.len6 { font-size: 7.9vw; letter-spacing: 1.85vw; }
-    .station.len7 { font-size: 7.6vw; letter-spacing: 1.2vw; }
-    .station.cororooke { font-size: 5.9vw; letter-spacing: 0.68vw; }
-    .station.birri { font-size: 5.5vw; letter-spacing: 0.47vw; }
-    .station.gerang { font-size: 4.7vw; -webkit-text-stroke: 0.1vw var(--station-color); letter-spacing: 0.39vw; }
-    .station.tiered {
-      font-size: 5.8vw;
-      -webkit-text-stroke: 0.1vw var(--station-color);
-      line-height: 1.1;
-      white-space: normal;
-      letter-spacing: 0.88vw;
-      word-spacing: 0.83vw;
-    }
+  .station.len5 { font-size: min(8vw, 14.2vh); letter-spacing: 3.2vw; }
+  .station.len6 { font-size: min(7.9vw, 14vh); letter-spacing: 1.85vw; }
+  .station.len7 { font-size: min(7.6vw, 13.5vh); letter-spacing: 1.2vw; }
+  .station.cororooke { font-size: min(5.9vw, 10.5vh); letter-spacing: 0.68vw; }
+  .station.birri { font-size: min(5.5vw, 9.8vh); letter-spacing: 0.47vw; }
+  .station.gerang { font-size: min(4.7vw, 8.4vh); -webkit-text-stroke: 0.1vw var(--station-color); letter-spacing: 0.39vw; }
+  .station.tiered {
+    font-size: min(5.8vw, 10.3vh);
+    -webkit-text-stroke: 0.1vw var(--station-color);
+    line-height: 1.1;
+    white-space: normal;
+    letter-spacing: 0.88vw;
+    word-spacing: 0.83vw;
+  }
 
-    /* Right-Hand Stats Container: 'min' on Left, 'km' Flush Right-Aligned */
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      width: 100%;
-      white-space: nowrap;
-    }
+  /* Right-Hand Stats Container: 'min' on Left, 'km' Flush Right-Aligned */
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+    white-space: nowrap;
+  }
 
-    .stat-group {
-      display: inline-flex;
-      align-items: baseline;
-    }
+  .stat-group {
+    display: inline-flex;
+    align-items: baseline;
+  }
 
-    .num {
-      font-size: 6.85vw;
-      font-weight: 900;
-      font-family: "Arial Black", Arial, Helvetica, sans-serif;
-      color: var(--num-color);
-      -webkit-text-stroke: 0.15vw var(--num-color);
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      letter-spacing: 0.2vw;
-    }
+  .num {
+    font-size: min(6.85vw, 12.2vh);
+    font-weight: 900;
+    color: var(--num-color);
+    -webkit-text-stroke: 0.15vw var(--num-color);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: 0.2vw;
+  }
 
-    .unit {
-      font-size: 4.15vw;
-      font-weight: 900;
-      font-family: "Arial Black", Arial, Helvetica, sans-serif;
-      color: var(--unit-color);
-      -webkit-text-stroke: 0.1vw var(--unit-color);
-      line-height: 1;
-      letter-spacing: 0.2vw;
-      margin-left: 0.6vw;
-    }
+  .unit {
+    font-size: min(4.15vw, 7.4vh);
+    font-weight: 900;
+    color: var(--unit-color);
+    -webkit-text-stroke: 0.1vw var(--unit-color);
+    line-height: 1;
+    letter-spacing: 0.2vw;
+    margin-left: 0.6vw;
+  }
 
-    .dot {
-      font-size: 4.5vw;
-      color: var(--unit-color);
-      display: inline-block;
-    }
-  </style>
+  .dot {
+    font-size: min(4.5vw, 8vh);
+    color: var(--unit-color);
+    display: inline-block;
+  }
+</style>
 </head>
 <body>
 
@@ -183,104 +181,104 @@
     <div class="banner-text">CFA BRIGADES NEARBY</div>
   </div>
 
-  <div class="rows-container" id="rows-list"></div>
+  <main id="rows-list"></main>
 
-  <script>
-    // 15 verified active CFA brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
-    const stations = [
-      { name: "YEO &<br>DISTRICT", style: "tiered", minVal: "8", kmVal: "10" },
-      { name: "BEEAC", style: "len5", minVal: "8", kmVal: "11" },
-      { name: "COLAC", style: "len5", minVal: "11", kmVal: "11" },
+<script>
+  // 15 verified active CFA brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
+  const stations = [
+    { name: "YEO &<br>DISTRICT", style: "tiered", minVal: "8", kmVal: "10" },
+    { name: "BEEAC", style: "len5", minVal: "8", kmVal: "11" },
+    { name: "COLAC", style: "len5", minVal: "11", kmVal: "11" },
 
-      { name: "WARRION", style: "len7", minVal: "9", kmVal: "12" },
-      { name: "BIRREGURRA", style: "birri", minVal: "12", kmVal: "16" },
-      { name: "LARPENT", style: "len7", minVal: "16", kmVal: "17" },
+    { name: "WARRION", style: "len7", minVal: "9", kmVal: "12" },
+    { name: "BIRREGURRA", style: "birri", minVal: "12", kmVal: "16" },
+    { name: "LARPENT", style: "len7", minVal: "16", kmVal: "17" },
 
-      { name: "ALVIE", style: "len5", minVal: "13", kmVal: "18" },
-      { name: "COROROOKE", style: "cororooke", minVal: "14", kmVal: "18" },
-      { name: "YEODENE", style: "len7", minVal: "14", kmVal: "19" },
+    { name: "ALVIE", style: "len5", minVal: "13", kmVal: "18" },
+    { name: "COROROOKE", style: "cororooke", minVal: "14", kmVal: "18" },
+    { name: "YEODENE", style: "len7", minVal: "14", kmVal: "19" },
 
-      { name: "WEERING-<br>EURACK", style: "tiered", minVal: "14", kmVal: "20" },
-      { name: "DREEITE", style: "len7", minVal: "16", kmVal: "21" },
-      { name: "GERANGAMETE", style: "gerang", minVal: "20", kmVal: "27" },
+    { name: "WEERING-<br>EURACK", style: "tiered", minVal: "14", kmVal: "20" },
+    { name: "DREEITE", style: "len7", minVal: "16", kmVal: "21" },
+    { name: "GERANGAMETE", style: "gerang", minVal: "20", kmVal: "27" },
 
-      { name: "CRESSY", style: "len6", minVal: "20", kmVal: "30" },
-      { name: "BARWON<br>DOWNS", style: "tiered", minVal: "26", kmVal: "34" },
-      { name: "FORREST", style: "len7", minVal: "29", kmVal: "39" }
-    ];
+    { name: "CRESSY", style: "len6", minVal: "20", kmVal: "30" },
+    { name: "BARWON<br>DOWNS", style: "tiered", minVal: "26", kmVal: "34" },
+    { name: "FORREST", style: "len7", minVal: "29", kmVal: "39" }
+  ];
 
-    const ROWS_PER_PAGE = 3;
-    const PAGE_DURATION_MS = 5500;
-    let currentPage = 0;
-    const totalPages = Math.ceil(stations.length / ROWS_PER_PAGE);
+  const ROWS_PER_PAGE = 3;
+  const PAGE_DURATION_MS = 5500;
+  let currentPage = 0;
+  const totalPages = Math.ceil(stations.length / ROWS_PER_PAGE);
 
-    let manualMode = null;
+  let manualMode = null;
 
-    function getVictoriaMinutesSinceMidnight() {
-      try {
-        const parts = new Intl.DateTimeFormat("en-AU", {
-          timeZone: "Australia/Melbourne",
-          hour: "numeric",
-          minute: "numeric",
-          hour12: false
-        }).formatToParts(new Date());
-        const hour = parseInt(parts.find(p => p.type === "hour").value, 10);
-        const minute = parseInt(parts.find(p => p.type === "minute").value, 10);
-        return hour * 60 + minute;
-      } catch (e) {
-        const now = new Date();
-        return now.getHours() * 60 + now.getMinutes();
-      }
+  function getVictoriaMinutesSinceMidnight() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Melbourne",
+        hour: "numeric",
+        minute: "numeric",
+        hour12: false
+      }).formatToParts(new Date());
+      const hour = parseInt(parts.find(p => p.type === "hour").value, 10);
+      const minute = parseInt(parts.find(p => p.type === "minute").value, 10);
+      return hour * 60 + minute;
+    } catch (e) {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+  }
+
+  function updateTheme() {
+    if (manualMode === "day") {
+      document.body.classList.remove("dark-mode");
+      return;
+    }
+    if (manualMode === "night") {
+      document.body.classList.add("dark-mode");
+      return;
     }
 
-    function updateTheme() {
-      if (manualMode === "day") {
-        document.body.classList.remove("dark-mode");
-        return;
-      }
-      if (manualMode === "night") {
-        document.body.classList.add("dark-mode");
-        return;
-      }
+    const minsSinceMidnight = getVictoriaMinutesSinceMidnight();
+    const dayStart = 6 * 60 + 30;  // 6:30 AM VIC time
+    const nightStart = 20 * 60;    // 8:00 PM VIC time
+    const isNight = (minsSinceMidnight >= nightStart || minsSinceMidnight < dayStart);
+    document.body.classList.toggle("dark-mode", isNight);
+  }
 
-      const minsSinceMidnight = getVictoriaMinutesSinceMidnight();
-      const dayStart = 6 * 60 + 30;  // 6:30 AM VIC time
-      const nightStart = 20 * 60;    // 8:00 PM VIC time
-      const isNight = (minsSinceMidnight >= nightStart || minsSinceMidnight < dayStart);
-      document.body.classList.toggle("dark-mode", isNight);
-    }
+  document.addEventListener("keydown", (e) => {
+    const key = e.key.toLowerCase();
+    if (key === "d") { manualMode = "day"; updateTheme(); }
+    else if (key === "n") { manualMode = "night"; updateTheme(); }
+    else if (key === "a") { manualMode = null; updateTheme(); }
+  });
 
-    document.addEventListener("keydown", (e) => {
-      const key = e.key.toLowerCase();
-      if (key === "d") { manualMode = "day"; updateTheme(); }
-      else if (key === "n") { manualMode = "night"; updateTheme(); }
-      else if (key === "a") { manualMode = null; updateTheme(); }
-    });
+  function renderPage() {
+    const container = document.getElementById("rows-list");
+    const start = currentPage * ROWS_PER_PAGE;
+    const pageItems = stations.slice(start, start + ROWS_PER_PAGE);
 
-    function renderPage() {
-      const container = document.getElementById("rows-list");
-      const start = currentPage * ROWS_PER_PAGE;
-      const pageItems = stations.slice(start, start + ROWS_PER_PAGE);
-
-      container.innerHTML = pageItems.map(st => `
-        <div class="row">
-          <div class="station ${st.style}">${st.name}</div>
-          <div class="stats">
-            <span class="stat-group"><span class="num">${st.minVal}</span><span class="unit">min</span></span>
-            <span class="dot">&bull;</span>
-            <span class="stat-group"><span class="num">${st.kmVal}</span><span class="unit">km</span></span>
-          </div>
+    container.innerHTML = pageItems.map(st => `
+      <div class="row">
+        <div class="station ${st.style}">${st.name}</div>
+        <div class="stats">
+          <span class="stat-group"><span class="num">${st.minVal}</span><span class="unit">min</span></span>
+          <span class="dot">&bull;</span>
+          <span class="stat-group"><span class="num">${st.kmVal}</span><span class="unit">km</span></span>
         </div>
-      `).join("");
+      </div>
+    `).join("");
 
-      currentPage = (currentPage + 1) % totalPages;
-    }
+    currentPage = (currentPage + 1) % totalPages;
+  }
 
-    updateTheme();
-    renderPage();
+  updateTheme();
+  renderPage();
 
-    setInterval(renderPage, PAGE_DURATION_MS);
-    setInterval(updateTheme, 30000);
-  </script>
+  setInterval(renderPage, PAGE_DURATION_MS);
+  setInterval(updateTheme, 30000);
+</script>
 </body>
 </html>
