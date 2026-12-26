@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>CFA Brigades Nearby - 1920x1080</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFA Brigades Nearby - 16:9</title>
   <style>
     :root {
       /* DAY MODE (6:30 AM - 8:00 PM): Solid #d90000 CFA Red across the entire screen */
@@ -29,14 +30,29 @@
     }
 
     html, body {
-      width: 1920px;
-      height: 1080px;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       background-color: var(--bg-color) !important;
       font-family: "Arial Black", Arial, Helvetica, sans-serif;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       transition: background-color 0.6s ease;
+    }
+
+    /* Strict 16:9 (1920x1080) Container */
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      transform-origin: center center;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-color) !important;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     /* 130px Inverted White & Red Top Banner: Fast Scroll -> Centered -> 2 Attention Flashes (Synced to 5.5s) */
@@ -73,7 +89,6 @@
       100% { transform: translateX(-1920px); }
     }
 
-    /* Exact same #d90000 Red as the rows */
     @keyframes bannerInvertedFlash {
       0%, 32% { background-color: #ffffff; color: #d90000; }
       38%, 46% { background-color: #d90000; color: #ffffff; }
@@ -118,44 +133,12 @@
       text-align: left;
     }
 
-    /* Extreme spacing for 5-letter names (BEEAC, COLAC, ALVIE) */
-    .station.len5 {
-      font-size: 154px;
-      letter-spacing: 62px;
-    }
-
-    /* Extreme spacing for 6-letter names (CRESSY) */
-    .station.len6 {
-      font-size: 152px;
-      letter-spacing: 36px;
-    }
-
-    /* Extreme spacing for 7-letter names (WARRION, LARPENT, YEODENE, DREEITE, FORREST) */
-    .station.len7 {
-      font-size: 146px;
-      letter-spacing: 23px;
-    }
-
-    /* 9-letter Brigade (COROROOKE) */
-    .station.cororooke {
-      font-size: 114px;
-      letter-spacing: 13px;
-    }
-
-    /* Protected Size for BIRREGURRA */
-    .station.birri {
-      font-size: 106px;
-      letter-spacing: 9px;
-    }
-
-    /* Protected Size for GERANGAMETE */
-    .station.gerang {
-      font-size: 90px;
-      -webkit-text-stroke: 2px var(--station-color);
-      letter-spacing: 7.5px;
-    }
-
-    /* Tiered 2-Line ALL-CAPS Brigades */
+    .station.len5 { font-size: 154px; letter-spacing: 62px; }
+    .station.len6 { font-size: 152px; letter-spacing: 36px; }
+    .station.len7 { font-size: 146px; letter-spacing: 23px; }
+    .station.cororooke { font-size: 114px; letter-spacing: 13px; }
+    .station.birri { font-size: 106px; letter-spacing: 9px; }
+    .station.gerang { font-size: 90px; -webkit-text-stroke: 2px var(--station-color); letter-spacing: 7.5px; }
     .station.tiered {
       font-size: 112px;
       -webkit-text-stroke: 2px var(--station-color);
@@ -179,7 +162,6 @@
       align-items: baseline;
     }
 
-    /* Oversized Pitch Black Numbers (Day) / Emerald Green (Night) */
     .num {
       font-size: 132px;
       font-weight: 900;
@@ -191,7 +173,6 @@
       letter-spacing: 4px;
     }
 
-    /* Subordinate 'min' and 'km' Labels */
     .unit {
       font-size: 80px;
       font-weight: 900;
@@ -212,13 +193,23 @@
 </head>
 <body>
 
-  <div class="top-banner">
-    <div class="banner-text">CFA BRIGADES NEARBY</div>
+  <div id="stage">
+    <div class="top-banner">
+      <div class="banner-text">CFA BRIGADES NEARBY</div>
+    </div>
+    <div class="rows-container" id="rows-list"></div>
   </div>
 
-  <div class="rows-container" id="rows-list"></div>
-
   <script>
+    // Proportionally scales the 16:9 (1920x1080) stage to fit any 16:9 screen resolution without distortion
+    function fit16x9() {
+      const stage = document.getElementById("stage");
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fit16x9);
+    fit16x9();
+
     // 15 verified active CFA brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
     const stations = [
       { name: "YEO &<br>DISTRICT", style: "tiered", minVal: "8", kmVal: "10" },
@@ -243,11 +234,11 @@
     ];
 
     const ROWS_PER_PAGE = 3;
-    const PAGE_DURATION_MS = 5500; // 5.5 seconds per page (27.5 seconds total cycle across 5 pages)
+    const PAGE_DURATION_MS = 5500;
     let currentPage = 0;
     const totalPages = Math.ceil(stations.length / ROWS_PER_PAGE);
 
-    let manualMode = null; // Always starts in automatic clock mode
+    let manualMode = null;
 
     function getVictoriaMinutesSinceMidnight() {
       try {
@@ -283,19 +274,11 @@
       document.body.classList.toggle("dark-mode", isNight);
     }
 
-    // Optional keyboard override for testing: D = Day, N = Night, A = Auto clock
     document.addEventListener("keydown", (e) => {
       const key = e.key.toLowerCase();
-      if (key === "d") {
-        manualMode = "day";
-        updateTheme();
-      } else if (key === "n") {
-        manualMode = "night";
-        updateTheme();
-      } else if (key === "a") {
-        manualMode = null;
-        updateTheme();
-      }
+      if (key === "d") { manualMode = "day"; updateTheme(); }
+      else if (key === "n") { manualMode = "night"; updateTheme(); }
+      else if (key === "a") { manualMode = null; updateTheme(); }
     });
 
     function renderPage() {
@@ -321,7 +304,7 @@
     renderPage();
 
     setInterval(renderPage, PAGE_DURATION_MS);
-    setInterval(updateTheme, 30000); // Re-checks Victorian clock every 30 seconds
+    setInterval(updateTheme, 30000);
   </script>
 </body>
 </html>
