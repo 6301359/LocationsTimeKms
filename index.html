@@ -3,24 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CFA Brigades Nearby - 16:9</title>
+<title>CFA Brigades Nearby - 16:9 (Ultra-Large 100m VicRoads Theme)</title>
 <style>
   :root {
-    /* DAY MODE (6:30 AM - 8:00 PM): Solid #d90000 CFA Red across the entire screen */
-    --bg-color: #d90000;
-    --border-color: #ffffff;   /* Crisp White Row Dividers */
+    /* DAY MODE (6:30 AM - 8:00 PM): Victorian Traffic Signage Standard (White on Traffic Green) */
+    --bg-color: #006a4e;       /* AS2700 / VicRoads Directional Sign Green */
+    --border-color: #ffffff;   /* Crisp White Reflective Sign Dividers */
     --station-color: #ffffff;  /* Pure White Brigade Names */
-    --num-color: #000000;      /* Pitch Black Numbers */
-    --unit-color: #ffffff;     /* Pure White 'min', 'km' & Center Dot */
+    --num-color: #ffffff;      /* Pure White Numbers (Standard Vic Guide Sign) */
+    --unit-color: #ffb81c;     /* Victorian Traffic Amber/Yellow 'MIN' & 'KM' */
+    --banner-border: #ffffff;
   }
 
   body.dark-mode {
-    /* NIGHT MODE (8:00 PM - 6:30 AM): Zero-glare true black + high-contrast white/green/amber */
+    /* NIGHT MODE (8:00 PM - 6:30 AM): Zero-glare true black, no row/column divider lines */
     --bg-color: #000000;
-    --border-color: #24262b;
+    --border-color: transparent;
     --station-color: #f2f2f7;
     --num-color: #32d74b;      /* Emerald Green Numbers */
-    --unit-color: #ff9f0a;     /* Warm Amber 'min' & 'km' Labels */
+    --unit-color: #ffb81c;     /* Victorian Traffic Amber 'MIN' & 'KM' Labels */
+    --banner-border: transparent;
   }
 
   * {
@@ -41,7 +43,7 @@
     transition: background-color 0.6s ease;
   }
 
-  /* Top 12% Inverted White & Red Banner: Fast Scroll -> Centered -> 2 Attention Flashes */
+  /* Top 12% Victorian Signage Banner: Day Mode Bright <-> Night Mode Zero-Glare */
   .top-banner {
     height: 12vh;
     width: 100%;
@@ -49,19 +51,23 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    border-bottom: 0.55vh solid #000000;
-    animation: bannerInvertedFlash 5.5s infinite;
+    border-bottom: 0.6vh solid var(--banner-border);
+    animation: bannerDayFlash 5.5s infinite;
+  }
+
+  body.dark-mode .top-banner {
+    animation: bannerNightFlash 5.5s infinite;
   }
 
   .banner-text {
     width: 100%;
     text-align: center;
-    font-size: min(4.3vw, 7.6vh);
+    font-size: min(5vw, 8.8vh);
     font-weight: 900;
-    -webkit-text-stroke: 0.1vw currentColor;
+    -webkit-text-stroke: 0.14vw currentColor;
     text-transform: uppercase;
-    letter-spacing: 0.65vw;
-    word-spacing: 1.25vw;
+    letter-spacing: 0.7vw;
+    word-spacing: 1.35vw;
     line-height: 1;
     white-space: nowrap;
     flex-shrink: 0;
@@ -75,12 +81,20 @@
     100% { transform: translateX(-100vw); }
   }
 
-  @keyframes bannerInvertedFlash {
-    0%, 32% { background-color: #ffffff; color: #d90000; }
-    38%, 46% { background-color: #d90000; color: #ffffff; }
-    51%, 59% { background-color: #ffffff; color: #d90000; }
-    64%, 72% { background-color: #d90000; color: #ffffff; }
-    77%, 100% { background-color: #ffffff; color: #d90000; }
+  @keyframes bannerDayFlash {
+    0%, 32% { background-color: #ffb81c; color: #000000; }
+    38%, 46% { background-color: #ffffff; color: #006a4e; }
+    51%, 59% { background-color: #ffb81c; color: #000000; }
+    64%, 72% { background-color: #ffffff; color: #006a4e; }
+    77%, 100% { background-color: #ffb81c; color: #000000; }
+  }
+
+  @keyframes bannerNightFlash {
+    0%, 32% { background-color: #2b1e00; color: #ffb81c; }
+    38%, 46% { background-color: #000000; color: #32d74b; }
+    51%, 59% { background-color: #2b1e00; color: #ffb81c; }
+    64%, 72% { background-color: #000000; color: #32d74b; }
+    77%, 100% { background-color: #2b1e00; color: #ffb81c; }
   }
 
   /* Remaining 88% split into 3 equal rows */
@@ -97,81 +111,94 @@
     min-height: 0;
     width: 100%;
     display: grid;
-    grid-template-columns: 50.5vw 45.5vw;
-    column-gap: 1vw;
-    align-items: center;
-    border-bottom: 0.45vh solid var(--border-color);
-    padding: 0 1.5vw;
+    grid-template-columns: 51vw 24.1vw 24.1vw;
+    align-items: stretch;
+    border-bottom: 0.55vh solid var(--border-color);
+    padding: 0 0.4vw;
   }
 
   .row:last-child {
     border-bottom: none;
   }
 
-  /* Base Station Styling */
+  /* Large Station Styling Shifted Slightly Right */
   .station {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
     font-weight: 900;
     text-transform: uppercase;
     color: var(--station-color);
-    -webkit-text-stroke: 0.13vw var(--station-color);
-    line-height: 1.05;
+    -webkit-text-stroke: 0.17vw var(--station-color);
+    line-height: 0.96;
     white-space: nowrap;
     text-align: left;
+    padding-left: 1.4vw;
+    padding-right: 0.5vw;
   }
 
-  .station.len5 { font-size: min(8vw, 14.2vh); letter-spacing: 3.2vw; }
-  .station.len6 { font-size: min(7.9vw, 14vh); letter-spacing: 1.85vw; }
-  .station.len7 { font-size: min(7.6vw, 13.5vh); letter-spacing: 1.2vw; }
-  .station.cororooke { font-size: min(5.9vw, 10.5vh); letter-spacing: 0.68vw; }
-  .station.birri { font-size: min(5.5vw, 9.8vh); letter-spacing: 0.47vw; }
-  .station.gerang { font-size: min(4.7vw, 8.4vh); -webkit-text-stroke: 0.1vw var(--station-color); letter-spacing: 0.39vw; }
+  .station.len5 { font-size: min(10vw, 18vh); letter-spacing: 2vw; }
+  .station.len6 { font-size: min(9.1vw, 16.4vh); letter-spacing: 1.45vw; }
+  .station.len7 { font-size: min(8.1vw, 14.8vh); letter-spacing: 1vw; }
+  .station.cororooke { font-size: min(6.5vw, 11.7vh); letter-spacing: 0.6vw; }
+  .station.birri { font-size: min(5.9vw, 10.7vh); letter-spacing: 0.5vw; }
+  .station.barong { font-size: min(5.45vw, 9.9vh); -webkit-text-stroke: 0.14vw var(--station-color); letter-spacing: 0.44vw; }
+  .station.gerang { font-size: min(5.05vw, 9.2vh); -webkit-text-stroke: 0.13vw var(--station-color); letter-spacing: 0.38vw; }
   .station.tiered {
-    font-size: min(5.8vw, 10.3vh);
-    -webkit-text-stroke: 0.1vw var(--station-color);
-    line-height: 1.1;
+    font-size: min(6.6vw, 11.5vh);
+    -webkit-text-stroke: 0.14vw var(--station-color);
+    line-height: 1.02;
     white-space: normal;
-    letter-spacing: 0.88vw;
-    word-spacing: 0.83vw;
+    letter-spacing: 0.8vw;
+    word-spacing: 0.9vw;
   }
 
-  /* Right-Hand Stats Container: 'min' on Left, 'km' Flush Right-Aligned */
+  /* Right-Hand Stats Cells: Locked 24.1vw Columns so Alignment Never Shifts */
   .stats {
+    display: contents;
+  }
+
+  .stat-group {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    height: 100%;
+    padding: 0 0.9vw;
+    white-space: nowrap;
+  }
+
+  .stat-group-inner {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     width: 100%;
-    white-space: nowrap;
   }
 
-  .stat-group {
-    display: inline-flex;
-    align-items: baseline;
+  .stat-min {
+    border-right: 0.5vw solid var(--border-color);
   }
 
   .num {
-    font-size: min(6.85vw, 12.2vh);
+    font-size: min(8.6vw, 15.6vh);
     font-weight: 900;
     color: var(--num-color);
-    -webkit-text-stroke: 0.15vw var(--num-color);
+    -webkit-text-stroke: 0.21vw var(--num-color);
     font-variant-numeric: tabular-nums;
-    line-height: 1;
-    letter-spacing: 0.2vw;
+    line-height: 0.95;
+    letter-spacing: 1.8vw;
   }
 
   .unit {
-    font-size: min(4.15vw, 7.4vh);
+    font-size: min(4.1vw, 7.5vh);
     font-weight: 900;
+    text-transform: uppercase;
     color: var(--unit-color);
-    -webkit-text-stroke: 0.1vw var(--unit-color);
+    -webkit-text-stroke: 0.11vw var(--unit-color);
     line-height: 1;
-    letter-spacing: 0.2vw;
-    margin-left: 0.6vw;
-  }
-
-  .dot {
-    font-size: min(4.5vw, 8vh);
-    color: var(--unit-color);
-    display: inline-block;
+    letter-spacing: 0.75vw;
+    margin-right: -0.75vw; /* Keeps last letter flush right without trailing gap */
   }
 </style>
 </head>
@@ -184,17 +211,17 @@
   <main id="rows-list"></main>
 
 <script>
-  // 15 verified active CFA brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
+  // 15 verified active CFA District 6 brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
   const stations = [
     { name: "YEO &<br>DISTRICT", style: "tiered", minVal: "8", kmVal: "10" },
     { name: "BEEAC", style: "len5", minVal: "8", kmVal: "11" },
     { name: "COLAC", style: "len5", minVal: "11", kmVal: "11" },
 
     { name: "WARRION", style: "len7", minVal: "9", kmVal: "12" },
+    { name: "BARONGAROOK", style: "barong", minVal: "15", kmVal: "14" },
     { name: "BIRREGURRA", style: "birri", minVal: "12", kmVal: "16" },
-    { name: "LARPENT", style: "len7", minVal: "16", kmVal: "17" },
 
-    { name: "ALVIE", style: "len5", minVal: "13", kmVal: "18" },
+    { name: "LARPENT", style: "len7", minVal: "16", kmVal: "17" },
     { name: "COROROOKE", style: "cororooke", minVal: "14", kmVal: "18" },
     { name: "YEODENE", style: "len7", minVal: "14", kmVal: "19" },
 
@@ -264,9 +291,8 @@
       <div class="row">
         <div class="station ${st.style}">${st.name}</div>
         <div class="stats">
-          <span class="stat-group"><span class="num">${st.minVal}</span><span class="unit">min</span></span>
-          <span class="dot">&bull;</span>
-          <span class="stat-group"><span class="num">${st.kmVal}</span><span class="unit">km</span></span>
+          <div class="stat-group stat-min"><span class="stat-group-inner"><span class="num">${st.minVal}</span><span class="unit">MIN</span></span></div>
+          <div class="stat-group stat-km"><span class="stat-group-inner"><span class="num">${st.kmVal}</span><span class="unit">KM</span></span></div>
         </div>
       </div>
     `).join("");
