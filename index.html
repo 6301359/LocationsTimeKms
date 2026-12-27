@@ -111,17 +111,17 @@
     min-height: 0;
     width: 100%;
     display: grid;
-    grid-template-columns: 51vw 24.1vw 24.1vw;
+    grid-template-columns: 48vw 25.8vw 25.8vw;
     align-items: stretch;
     border-bottom: 0.55vh solid var(--border-color);
-    padding: 0 0.4vw;
+    padding: 0 0.2vw;
   }
 
   .row:last-child {
     border-bottom: none;
   }
 
-  /* Large Station Styling Shifted Slightly Right */
+  /* Large Station Styling Flush Left */
   .station {
     display: flex;
     align-items: center;
@@ -130,31 +130,31 @@
     font-weight: 900;
     text-transform: uppercase;
     color: var(--station-color);
-    -webkit-text-stroke: 0.17vw var(--station-color);
+    -webkit-text-stroke: 0.16vw var(--station-color);
     line-height: 0.96;
     white-space: nowrap;
     text-align: left;
-    padding-left: 1.4vw;
-    padding-right: 0.5vw;
+    padding-left: 0.2vw;
+    padding-right: 0.4vw;
   }
 
-  .station.len5 { font-size: min(10vw, 18vh); letter-spacing: 2vw; }
-  .station.len6 { font-size: min(9.1vw, 16.4vh); letter-spacing: 1.45vw; }
-  .station.len7 { font-size: min(8.1vw, 14.8vh); letter-spacing: 1vw; }
-  .station.cororooke { font-size: min(6.5vw, 11.7vh); letter-spacing: 0.6vw; }
-  .station.birri { font-size: min(5.9vw, 10.7vh); letter-spacing: 0.5vw; }
-  .station.barong { font-size: min(5.45vw, 9.9vh); -webkit-text-stroke: 0.14vw var(--station-color); letter-spacing: 0.44vw; }
-  .station.gerang { font-size: min(5.05vw, 9.2vh); -webkit-text-stroke: 0.13vw var(--station-color); letter-spacing: 0.38vw; }
+  .station.len5 { font-size: min(9.8vw, 17.6vh); letter-spacing: 1.9vw; }
+  .station.len6 { font-size: min(8.9vw, 16vh); letter-spacing: 1.35vw; }
+  .station.len7 { font-size: min(7.9vw, 14.4vh); letter-spacing: 0.95vw; }
+  .station.cororooke { font-size: min(6.3vw, 11.4vh); letter-spacing: 0.55vw; }
+  .station.birri { font-size: min(5.7vw, 10.4vh); letter-spacing: 0.46vw; }
+  .station.barong { font-size: min(5.25vw, 9.6vh); -webkit-text-stroke: 0.14vw var(--station-color); letter-spacing: 0.4vw; }
+  .station.gerang { font-size: min(4.85vw, 8.9vh); -webkit-text-stroke: 0.13vw var(--station-color); letter-spacing: 0.35vw; }
   .station.tiered {
-    font-size: min(6.6vw, 11.5vh);
+    font-size: min(6.4vw, 11.2vh);
     -webkit-text-stroke: 0.14vw var(--station-color);
     line-height: 1.02;
     white-space: normal;
-    letter-spacing: 0.8vw;
-    word-spacing: 0.9vw;
+    letter-spacing: 0.75vw;
+    word-spacing: 0.85vw;
   }
 
-  /* Right-Hand Stats Cells: Locked 24.1vw Columns so Alignment Never Shifts */
+  /* Right-Hand Stats Cells: Expanded 25.8vw Columns so MIN & KM Never Clip */
   .stats {
     display: contents;
   }
@@ -165,7 +165,7 @@
     min-width: 0;
     overflow: hidden;
     height: 100%;
-    padding: 0 0.9vw;
+    padding: 0 0.65vw;
     white-space: nowrap;
   }
 
@@ -181,24 +181,24 @@
   }
 
   .num {
-    font-size: min(8.6vw, 15.6vh);
+    font-size: min(8.3vw, 15.2vh);
     font-weight: 900;
     color: var(--num-color);
-    -webkit-text-stroke: 0.21vw var(--num-color);
+    -webkit-text-stroke: 0.2vw var(--num-color);
     font-variant-numeric: tabular-nums;
     line-height: 0.95;
-    letter-spacing: 1.8vw;
+    letter-spacing: 1.45vw;
   }
 
   .unit {
-    font-size: min(4.1vw, 7.5vh);
+    font-size: min(3.75vw, 7vh);
     font-weight: 900;
     text-transform: uppercase;
     color: var(--unit-color);
-    -webkit-text-stroke: 0.11vw var(--unit-color);
+    -webkit-text-stroke: 0.1vw var(--unit-color);
     line-height: 1;
-    letter-spacing: 0.75vw;
-    margin-right: -0.75vw; /* Keeps last letter flush right without trailing gap */
+    letter-spacing: 0.55vw;
+    margin-right: -0.55vw; /* Keeps last letter flush right without trailing gap */
   }
 </style>
 </head>
