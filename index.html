@@ -121,7 +121,7 @@
     border-bottom: none;
   }
 
-  /* Large Station Styling Flush Left */
+  /* Large Station Styling Flush Left with Vertical Divider on Right */
   .station {
     display: flex;
     align-items: center;
@@ -136,6 +136,7 @@
     text-align: left;
     padding-left: 0.2vw;
     padding-right: 0.4vw;
+    border-right: 0.5vw solid var(--border-color);
   }
 
   .station.len5 { font-size: min(9.8vw, 17.6vh); letter-spacing: 1.9vw; }
@@ -154,7 +155,7 @@
     word-spacing: 0.85vw;
   }
 
-  /* Right-Hand Stats Cells: Expanded 25.8vw Columns so MIN & KM Never Clip */
+  /* Right-Hand Stats Cells */
   .stats {
     display: contents;
   }
@@ -171,13 +172,15 @@
 
   .stat-group-inner {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: baseline;
+    gap: 1.2vw;
     width: 100%;
   }
 
-  .stat-min {
-    border-right: 0.5vw solid var(--border-color);
+  /* Right-align the KM block inside its column */
+  .stat-km .stat-group-inner {
+    justify-content: flex-end;
   }
 
   .num {
@@ -198,7 +201,7 @@
     -webkit-text-stroke: 0.1vw var(--unit-color);
     line-height: 1;
     letter-spacing: 0.55vw;
-    margin-right: -0.55vw; /* Keeps last letter flush right without trailing gap */
+    margin-right: -0.55vw;
   }
 </style>
 </head>
