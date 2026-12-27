@@ -111,7 +111,8 @@
     min-height: 0;
     width: 100%;
     display: grid;
-    grid-template-columns: 48vw 25.8vw 25.8vw;
+    /* Wider 53vw station column; tighter 23.3vw MIN & KM columns */
+    grid-template-columns: 53vw 23.3vw 23.3vw;
     align-items: stretch;
     border-bottom: 0.55vh solid var(--border-color);
     padding: 0 0.2vw;
@@ -121,7 +122,7 @@
     border-bottom: none;
   }
 
-  /* Large Station Styling Flush Left with Vertical Divider on Right */
+  /* Large Station Styling Flush Left with Breathing Room Before Vertical Divider */
   .station {
     display: flex;
     align-items: center;
@@ -134,18 +135,18 @@
     line-height: 0.96;
     white-space: nowrap;
     text-align: left;
-    padding-left: 0.2vw;
-    padding-right: 0.4vw;
+    padding-left: 0.4vw;
+    padding-right: 1.2vw;
     border-right: 0.5vw solid var(--border-color);
   }
 
   .station.len5 { font-size: min(9.8vw, 17.6vh); letter-spacing: 1.9vw; }
   .station.len6 { font-size: min(8.9vw, 16vh); letter-spacing: 1.35vw; }
   .station.len7 { font-size: min(7.9vw, 14.4vh); letter-spacing: 0.95vw; }
-  .station.cororooke { font-size: min(6.3vw, 11.4vh); letter-spacing: 0.55vw; }
-  .station.birri { font-size: min(5.7vw, 10.4vh); letter-spacing: 0.46vw; }
-  .station.barong { font-size: min(5.25vw, 9.6vh); -webkit-text-stroke: 0.14vw var(--station-color); letter-spacing: 0.4vw; }
-  .station.gerang { font-size: min(4.85vw, 8.9vh); -webkit-text-stroke: 0.13vw var(--station-color); letter-spacing: 0.35vw; }
+  .station.cororooke { font-size: min(6.5vw, 11.6vh); letter-spacing: 0.6vw; }
+  .station.birri { font-size: min(5.9vw, 10.6vh); letter-spacing: 0.5vw; }
+  .station.barong { font-size: min(5.5vw, 9.8vh); -webkit-text-stroke: 0.14vw var(--station-color); letter-spacing: 0.45vw; }
+  .station.gerang { font-size: min(5.1vw, 9.1vh); -webkit-text-stroke: 0.13vw var(--station-color); letter-spacing: 0.4vw; }
   .station.tiered {
     font-size: min(6.4vw, 11.2vh);
     -webkit-text-stroke: 0.14vw var(--station-color);
@@ -155,7 +156,7 @@
     word-spacing: 0.85vw;
   }
 
-  /* Right-Hand Stats Cells */
+  /* Right-Hand Stats Cells: Compact Spacing Between MIN and KM */
   .stats {
     display: contents;
   }
@@ -166,15 +167,24 @@
     min-width: 0;
     overflow: hidden;
     height: 100%;
-    padding: 0 0.65vw;
     white-space: nowrap;
+  }
+
+  .stat-min {
+    padding-left: 1vw;
+    padding-right: 0.25vw;
+  }
+
+  .stat-km {
+    padding-left: 0.25vw;
+    padding-right: 0.6vw;
   }
 
   .stat-group-inner {
     display: flex;
     justify-content: flex-start;
     align-items: baseline;
-    gap: 1.2vw;
+    gap: 1vw;
     width: 100%;
   }
 
@@ -190,7 +200,7 @@
     -webkit-text-stroke: 0.2vw var(--num-color);
     font-variant-numeric: tabular-nums;
     line-height: 0.95;
-    letter-spacing: 1.45vw;
+    letter-spacing: 1.2vw;
   }
 
   .unit {
@@ -200,8 +210,8 @@
     color: var(--unit-color);
     -webkit-text-stroke: 0.1vw var(--unit-color);
     line-height: 1;
-    letter-spacing: 0.55vw;
-    margin-right: -0.55vw;
+    letter-spacing: 0.45vw;
+    margin-right: -0.45vw;
   }
 </style>
 </head>
