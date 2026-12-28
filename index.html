@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CFA Brigades Nearby - 16:9 (Ultra-Large 100m VicRoads Theme)</title>
+<title>CFA Brigades Nearby - 16:9 (Full-Width Justified 100m+ VicRoads Theme)</title>
 <style>
   :root {
     /* DAY MODE (6:30 AM - 8:00 PM): Victorian Traffic Signage Standard (White on Traffic Green) */
@@ -11,17 +11,17 @@
     --border-color: #ffffff;   /* Crisp White Reflective Sign Dividers */
     --station-color: #ffffff;  /* Pure White Brigade Names */
     --num-color: #ffffff;      /* Pure White Numbers (Standard Vic Guide Sign) */
-    --unit-color: #ffb81c;     /* Victorian Traffic Amber/Yellow 'MIN' & 'KM' */
+    --unit-color: #ffb81c;     /* Victorian Traffic Amber/Yellow 'KM' */
     --banner-border: #ffffff;
   }
 
   body.dark-mode {
-    /* NIGHT MODE (8:00 PM - 6:30 AM): Zero-glare true black, no row/column divider lines */
+    /* NIGHT MODE (8:00 PM - 6:30 AM): Zero-glare true black, CFA Crimson Red brigade names */
     --bg-color: #000000;
     --border-color: transparent;
-    --station-color: #f2f2f7;
+    --station-color: #ff453a;  /* CFA Crimson Red Brigade Names */
     --num-color: #32d74b;      /* Emerald Green Numbers */
-    --unit-color: #ffb81c;     /* Victorian Traffic Amber 'MIN' & 'KM' Labels */
+    --unit-color: #ffb81c;     /* Victorian Traffic Amber 'KM' Labels */
     --banner-border: transparent;
   }
 
@@ -43,15 +43,15 @@
     transition: background-color 0.6s ease;
   }
 
-  /* Top 12% Victorian Signage Banner: Day Mode Bright <-> Night Mode Zero-Glare */
+  /* Top 10% Victorian Signage Banner: Leaves 90% of Screen for Brigade Rows */
   .top-banner {
-    height: 12vh;
+    height: 10vh;
     width: 100%;
     overflow: hidden;
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    border-bottom: 0.6vh solid var(--banner-border);
+    border-bottom: 0.55vh solid var(--banner-border);
     animation: bannerDayFlash 5.5s infinite;
   }
 
@@ -62,12 +62,12 @@
   .banner-text {
     width: 100%;
     text-align: center;
-    font-size: min(5vw, 8.8vh);
+    font-size: min(4.6vw, 7.6vh);
     font-weight: 900;
-    -webkit-text-stroke: 0.14vw currentColor;
+    -webkit-text-stroke: 0.13vw currentColor;
     text-transform: uppercase;
-    letter-spacing: 0.7vw;
-    word-spacing: 1.35vw;
+    letter-spacing: 0.75vw;
+    word-spacing: 1.4vw;
     line-height: 1;
     white-space: nowrap;
     flex-shrink: 0;
@@ -97,7 +97,7 @@
     77%, 100% { background-color: #2b1e00; color: #ffb81c; }
   }
 
-  /* Remaining 88% split into 3 equal rows */
+  /* Remaining 90% split into 3 equal 30vh rows */
   main {
     flex: 1;
     min-height: 0;
@@ -111,107 +111,104 @@
     min-height: 0;
     width: 100%;
     display: grid;
-    /* Wider 53vw station column; tighter 23.3vw MIN & KM columns */
-    grid-template-columns: 53vw 23.3vw 23.3vw;
+    /* 61vw Station Name | 5.5vw Buffer Gap | 33.3vw Expanded KM Column */
+    grid-template-columns: 61vw 33.3vw;
+    column-gap: 5.5vw;
     align-items: stretch;
     border-bottom: 0.55vh solid var(--border-color);
-    padding: 0 0.2vw;
+    padding: 0 0.1vw;
   }
 
   .row:last-child {
     border-bottom: none;
   }
 
-  /* Large Station Styling Flush Left with Breathing Room Before Vertical Divider */
+  /* Station Name Container (No Vertical Divider Line) */
   .station {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
     min-width: 0;
     overflow: hidden;
     font-weight: 900;
     text-transform: uppercase;
     color: var(--station-color);
-    -webkit-text-stroke: 0.16vw var(--station-color);
-    line-height: 0.96;
+    -webkit-text-stroke: 0.2vw var(--station-color);
+    line-height: 0.92;
     white-space: nowrap;
-    text-align: left;
-    padding-left: 0.4vw;
-    padding-right: 1.2vw;
-    border-right: 0.5vw solid var(--border-color);
+    padding-left: 0.6vw;
+    padding-right: 0.4vw;
   }
 
-  .station.len5 { font-size: min(9.8vw, 17.6vh); letter-spacing: 1.9vw; }
-  .station.len6 { font-size: min(8.9vw, 16vh); letter-spacing: 1.35vw; }
-  .station.len7 { font-size: min(7.9vw, 14.4vh); letter-spacing: 0.95vw; }
-  .station.cororooke { font-size: min(6.5vw, 11.6vh); letter-spacing: 0.6vw; }
-  .station.birri { font-size: min(5.9vw, 10.6vh); letter-spacing: 0.5vw; }
-  .station.barong { font-size: min(5.5vw, 9.8vh); -webkit-text-stroke: 0.14vw var(--station-color); letter-spacing: 0.45vw; }
-  .station.gerang { font-size: min(5.1vw, 9.1vh); -webkit-text-stroke: 0.13vw var(--station-color); letter-spacing: 0.4vw; }
+  /* Single-line names stretch evenly across full column width */
+  .station-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Multi-word stacked names stay cleanly left-aligned with maximum wide spacing */
+  .station.tiered .station-line {
+    justify-content: flex-start;
+    letter-spacing: 2.3vw;
+    word-spacing: 2.4vw;
+  }
+
+  .station.len5 { font-size: min(13.5vw, 25vh); }
+  .station.len6 { font-size: min(12.1vw, 23vh); }
+  .station.len7 { font-size: min(10.5vw, 20.5vh); }
+  .station.cororooke { font-size: min(8.3vw, 16.5vh); }
+  .station.birri { font-size: min(7.6vw, 15.2vh); }
+  .station.barong { font-size: min(6.85vw, 14vh); -webkit-text-stroke: 0.17vw var(--station-color); }
+  .station.gerang { font-size: min(6.35vw, 13vh); -webkit-text-stroke: 0.16vw var(--station-color); }
   .station.tiered {
-    font-size: min(6.4vw, 11.2vh);
-    -webkit-text-stroke: 0.14vw var(--station-color);
+    font-size: min(6.7vw, 12.8vh);
+    -webkit-text-stroke: 0.16vw var(--station-color);
     line-height: 1.02;
-    white-space: normal;
-    letter-spacing: 0.75vw;
-    word-spacing: 0.85vw;
   }
 
-  /* Right-Hand Stats Cells: Compact Spacing Between MIN and KM */
-  .stats {
-    display: contents;
-  }
-
-  .stat-group {
+  /* Expanded KM Distance Cell with RHS-Aligned Digits & Larger Spaced KM */
+  .stat-km {
     display: flex;
     align-items: center;
     min-width: 0;
     overflow: hidden;
     height: 100%;
+    padding-left: 0.2vw;
+    padding-right: 0.7vw;
     white-space: nowrap;
-  }
-
-  .stat-min {
-    padding-left: 1vw;
-    padding-right: 0.25vw;
-  }
-
-  .stat-km {
-    padding-left: 0.25vw;
-    padding-right: 0.6vw;
   }
 
   .stat-group-inner {
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-end;
     align-items: baseline;
-    gap: 1vw;
+    gap: 2.4vw;
     width: 100%;
   }
 
-  /* Right-align the KM block inside its column */
-  .stat-km .stat-group-inner {
-    justify-content: flex-end;
-  }
-
   .num {
-    font-size: min(8.3vw, 15.2vh);
+    font-size: min(10.8vw, 21.5vh);
     font-weight: 900;
     color: var(--num-color);
-    -webkit-text-stroke: 0.2vw var(--num-color);
+    -webkit-text-stroke: 0.25vw var(--num-color);
     font-variant-numeric: tabular-nums;
-    line-height: 0.95;
-    letter-spacing: 1.2vw;
+    line-height: 0.9;
+    letter-spacing: 1.7vw;
+    margin-right: -1.7vw; /* Offsets trailing letter-spacing for exact RHS alignment */
+    text-align: right;
   }
 
   .unit {
-    font-size: min(3.75vw, 7vh);
+    font-size: min(5.9vw, 12vh);
     font-weight: 900;
     text-transform: uppercase;
     color: var(--unit-color);
-    -webkit-text-stroke: 0.1vw var(--unit-color);
+    -webkit-text-stroke: 0.16vw var(--unit-color);
     line-height: 1;
-    letter-spacing: 0.45vw;
-    margin-right: -0.45vw;
+    letter-spacing: 1.5vw;
+    margin-right: -1.5vw;
   }
 </style>
 </head>
@@ -226,25 +223,25 @@
 <script>
   // 15 verified active CFA District 6 brigades ranked by road distance from Irrewarra CFA (5 Ryans Rd)
   const stations = [
-    { name: "YEO &<br>DISTRICT", style: "tiered", minVal: "8", kmVal: "10" },
-    { name: "BEEAC", style: "len5", minVal: "8", kmVal: "11" },
-    { name: "COLAC", style: "len5", minVal: "11", kmVal: "11" },
+    { name: "YEO &\nDISTRICT", style: "tiered", kmVal: "10" },
+    { name: "BEEAC", style: "len5", kmVal: "11" },
+    { name: "COLAC", style: "len5", kmVal: "11" },
 
-    { name: "WARRION", style: "len7", minVal: "9", kmVal: "12" },
-    { name: "BARONGAROOK", style: "barong", minVal: "15", kmVal: "14" },
-    { name: "BIRREGURRA", style: "birri", minVal: "12", kmVal: "16" },
+    { name: "WARRION", style: "len7", kmVal: "12" },
+    { name: "BARONGAROOK", style: "barong", kmVal: "14" },
+    { name: "BIRREGURRA", style: "birri", kmVal: "16" },
 
-    { name: "LARPENT", style: "len7", minVal: "16", kmVal: "17" },
-    { name: "COROROOKE", style: "cororooke", minVal: "14", kmVal: "18" },
-    { name: "YEODENE", style: "len7", minVal: "14", kmVal: "19" },
+    { name: "LARPENT", style: "len7", kmVal: "17" },
+    { name: "COROROOKE", style: "cororooke", kmVal: "18" },
+    { name: "YEODENE", style: "len7", kmVal: "19" },
 
-    { name: "WEERING-<br>EURACK", style: "tiered", minVal: "14", kmVal: "20" },
-    { name: "DREEITE", style: "len7", minVal: "16", kmVal: "21" },
-    { name: "GERANGAMETE", style: "gerang", minVal: "20", kmVal: "27" },
+    { name: "WEERING-\nEURACK", style: "tiered", kmVal: "20" },
+    { name: "DREEITE", style: "len7", kmVal: "21" },
+    { name: "GERANGAMETE", style: "gerang", kmVal: "27" },
 
-    { name: "CRESSY", style: "len6", minVal: "20", kmVal: "30" },
-    { name: "BARWON<br>DOWNS", style: "tiered", minVal: "26", kmVal: "34" },
-    { name: "FORREST", style: "len7", minVal: "29", kmVal: "39" }
+    { name: "CRESSY", style: "len6", kmVal: "30" },
+    { name: "BARWON\nDOWNS", style: "tiered", kmVal: "34" },
+    { name: "FORREST", style: "len7", kmVal: "39" }
   ];
 
   const ROWS_PER_PAGE = 3;
@@ -253,6 +250,18 @@
   const totalPages = Math.ceil(stations.length / ROWS_PER_PAGE);
 
   let manualMode = null;
+
+  function formatStationName(rawName, isTiered) {
+    return rawName.split("\n").map(line => {
+      if (isTiered) {
+        return `<div class="station-line">${line}</div>`;
+      }
+      const chars = Array.from(line).map(ch =>
+        `<span>${ch === " " ? "&nbsp;" : ch}</span>`
+      ).join("");
+      return `<div class="station-line">${chars}</div>`;
+    }).join("");
+  }
 
   function getVictoriaMinutesSinceMidnight() {
     try {
@@ -302,11 +311,8 @@
 
     container.innerHTML = pageItems.map(st => `
       <div class="row">
-        <div class="station ${st.style}">${st.name}</div>
-        <div class="stats">
-          <div class="stat-group stat-min"><span class="stat-group-inner"><span class="num">${st.minVal}</span><span class="unit">MIN</span></span></div>
-          <div class="stat-group stat-km"><span class="stat-group-inner"><span class="num">${st.kmVal}</span><span class="unit">KM</span></span></div>
-        </div>
+        <div class="station ${st.style}">${formatStationName(st.name, st.style === "tiered")}</div>
+        <div class="stat-km"><span class="stat-group-inner"><span class="num">${st.kmVal}</span><span class="unit">KM</span></span></div>
       </div>
     `).join("");
 
